@@ -1,26 +1,261 @@
+/* globals.css */
 @import "tailwindcss";
 
+/* ===== منع تأثير ثيم الجهاز ===== */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: light only;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  forced-color-adjust: none;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 body {
+  background-color: #ffffff;
+  color: #1a1a1a;
+  forced-color-adjust: none;
+  font-family: 'Cairo', 'Tajawal', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+* {
+  forced-color-adjust: none;
+}
+
+/* ===== الهوية الذهبية + السوداء ===== */
+:root {
+  /* الألوان الأساسية */
+  --color-primary: #1a1a1a;
+  --color-secondary: #d4a847;
+  --color-secondary-light: #f0d080;
+  --color-secondary-dark: #b8922e;
+  --color-text: #1a1a1a;
+  --color-text-light: #4a4a4a;
+  
+  /* خلفيات */
+  --background: #ffffff;
+  --background-dark: #1a1a1a;
+  --foreground: #1a1a1a;
+  --foreground-light: #ffffff;
+}
+
+@theme inline {
+  --color-primary: var(--color-primary);
+  --color-secondary: var(--color-secondary);
+  --color-secondary-light: var(--color-secondary-light);
+  --color-secondary-dark: var(--color-secondary-dark);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: 'Cairo', 'Tajawal', system-ui, sans-serif;
+  --font-mono: 'Courier New', monospace;
+}
+
+/* ===== الأنماط الأساسية ===== */
+body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+}
+
+/* ===== تثبيت شريط التمرير ===== */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+::-webkit-scrollbar-thumb {
+  background: #d4a847;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #b8922e;
+}
+
+/* فايرفوكس */
+* {
+  scrollbar-color: #d4a847 #f1f1f1;
+  scrollbar-width: thin;
+}
+
+/* ===== كلاسات الهوية الذهبية + السوداء ===== */
+@layer components {
+  /* أزرار */
+  .btn-gold {
+    background-color: #d4a847;
+    color: #1a1a1a;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    padding: 0.5rem 1.5rem;
+    border-radius: 9999px;
+    font-family: 'Cairo', 'Tajawal', sans-serif;
+  }
+  .btn-gold:hover {
+    background-color: #b8922e;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(212, 168, 71, 0.4);
+  }
+  
+  .btn-gold-outline {
+    border: 2px solid #d4a847;
+    color: #d4a847;
+    background: transparent;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    padding: 0.5rem 1.5rem;
+    border-radius: 9999px;
+    font-family: 'Cairo', 'Tajawal', sans-serif;
+  }
+  .btn-gold-outline:hover {
+    background-color: #d4a847;
+    color: #1a1a1a;
+    transform: translateY(-1px);
+  }
+  
+  .btn-dark {
+    background-color: #1a1a1a;
+    color: #ffffff;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    padding: 0.5rem 1.5rem;
+    border-radius: 9999px;
+    font-family: 'Cairo', 'Tajawal', sans-serif;
+  }
+  .btn-dark:hover {
+    background-color: #2d2d2d;
+    transform: translateY(-1px);
+  }
+
+  /* بطاقات */
+  .card-gold {
+    background: #ffffff;
+    border: 1px solid rgba(212, 168, 71, 0.2);
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+    transition: all 0.3s ease;
+    border-radius: 1rem;
+    padding: 1.5rem;
+  }
+  .card-gold:hover {
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.08);
+    transform: translateY(-4px);
+    border-color: #d4a847;
+  }
+  
+  .card-dark {
+    background: #1a1a1a;
+    color: #ffffff;
+    border: 1px solid rgba(212, 168, 71, 0.3);
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+    border-radius: 1rem;
+    padding: 1.5rem;
+  }
+  .card-dark:hover {
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.3);
+    transform: translateY(-4px);
+    border-color: #d4a847;
+  }
+
+  /* خطوط ذهبية */
+  .gold-line {
+    width: 4rem;
+    height: 0.25rem;
+    background: linear-gradient(to left, #d4a847, #b8922e);
+    border-radius: 9999px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .gold-line-right {
+    width: 4rem;
+    height: 0.25rem;
+    background: linear-gradient(to left, #d4a847, #b8922e);
+    border-radius: 9999px;
+  }
+
+  /* روابط */
+  .link-gold {
+    color: #d4a847;
+    transition: color 0.3s ease;
+    position: relative;
+    font-family: 'Cairo', 'Tajawal', sans-serif;
+  }
+  .link-gold:hover {
+    color: #b8922e;
+  }
+  .link-gold::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    right: 0;
+    width: 0;
+    height: 2px;
+    background: #d4a847;
+    transition: width 0.3s ease;
+  }
+  .link-gold:hover::after {
+    width: 100%;
+  }
+
+  /* عناوين الأقسام */
+  .section-subtitle {
+    font-size: 0.875rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    color: #d4a847;
+    text-transform: uppercase;
+    font-family: 'Cairo', 'Tajawal', sans-serif;
+  }
+
+  .section-title {
+    font-size: 2.25rem;
+    font-weight: 700;
+    color: #1a1a1a;
+    font-family: 'Cairo', 'Tajawal', sans-serif;
+  }
+  @media (min-width: 640px) {
+    .section-title {
+      font-size: 2.5rem;
+    }
+  }
+  @media (min-width: 1024px) {
+    .section-title {
+      font-size: 3rem;
+    }
+  }
+}
+
+@layer utilities {
+  /* خلفيات */
+  .bg-gold {
+    background-color: #d4a847;
+  }
+  .bg-gold-light {
+    background-color: #fdf6e8;
+  }
+  .bg-gold-dark {
+    background-color: #b8922e;
+  }
+  .bg-dark {
+    background-color: #1a1a1a;
+  }
+
+  /* نصوص */
+  .text-gold {
+    color: #d4a847;
+  }
+  .text-gold-dark {
+    color: #b8922e;
+  }
+  .text-dark {
+    color: #1a1a1a;
+  }
+
+  /* حدود */
+  .border-gold {
+    border-color: #d4a847;
+  }
+  .border-gold-light {
+    border-color: rgba(212, 168, 71, 0.3);
+  }
 }
