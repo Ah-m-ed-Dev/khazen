@@ -48,12 +48,7 @@ export default function Projects() {
       <div className="px-4 mx-auto sm:px-6 lg:px-8 max-w-7xl">
         {/* =====  المشاريع ===== */}
        <div className="max-w-3xl mx-auto mb-12 text-center md:mb-16">
-  <p className="text-3xl font-semibold tracking-wider text-gold uppercase">
-    المشاريع
-  </p>
-  <div className="flex justify-center mb-4">
-    <span className="gold-line"></span>
-  </div>
+ 
   <h2 className="text-3xl font-bold text-dark sm:text-4xl lg:text-5xl">
     أحدث <span className="text-gold">مشاريعنا</span>
   </h2>

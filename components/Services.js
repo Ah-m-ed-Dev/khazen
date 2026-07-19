@@ -62,12 +62,7 @@ export default function Services() {
         {/* ===== عنوان القسم ===== */}
         <div className="max-w-3xl mx-auto mb-12 text-center md:mb-16">
          
-          <p className="text-3xl font-semibold tracking-wider text-gold uppercase">
-            خدماتنا
-          </p>
-           <div className="flex justify-center mb-4">
-            <span className="gold-line"></span>
-          </div>
+          
           <h2 className="text-3xl font-bold text-dark sm:text-4xl lg:text-5xl">
             حلول هندسية <span className="text-gold">متكاملة</span>
           </h2>
