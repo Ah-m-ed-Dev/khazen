@@ -189,9 +189,7 @@ export default function Contact() {
                   إرسال الرسالة
                 </button>
 
-                <p className="text-xs text-center text-white/30">
-                  * هذا النموذج للعرض فقط، لن يتم إرسال أي بيانات
-                </p>
+              
               </form>
             </div>
           </div>

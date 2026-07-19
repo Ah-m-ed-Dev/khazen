@@ -55,8 +55,11 @@ export default function Services() {
   const [isHovered, setIsHovered] = useState(false);
   const [showLeftArrow, setShowLeftArrow] = useState(false);
   const intervalRef = useRef(null);
+  const [isClient, setIsClient] = useState(false);
 
+  // ===== تحديد الجوال بعد تحميل الصفحة =====
   useEffect(() => {
+    setIsClient(true);
     const checkMobile = () => {
       setIsMobile(window.innerWidth < 768);
     };
@@ -65,9 +68,9 @@ export default function Services() {
     return () => window.removeEventListener("resize", checkMobile);
   }, []);
 
-  // ===== التمرير التلقائي مع الاهتزاز =====
+  // ===== التمرير التلقائي =====
   useEffect(() => {
-    if (!isMobile || isHovered || !scrollRef.current) {
+    if (!isClient || !isMobile || isHovered || !scrollRef.current) {
       return;
     }
 
@@ -90,7 +93,7 @@ export default function Services() {
       clearTimeout(initialTimer);
       clearInterval(intervalRef.current);
     };
-  }, [isMobile, isHovered]);
+  }, [isClient, isMobile, isHovered]);
 
   const handleScroll = () => {
     if (scrollRef.current) {
@@ -98,6 +101,36 @@ export default function Services() {
       setShowLeftArrow(scrollLeft > 20);
     }
   };
+
+  // ===== منع الـ Hydration Mismatch =====
+  if (!isClient) {
+    // نرجع نسخة بسيطة أثناء التحميل الأولي
+    return (
+      <section className="relative py-16 overflow-hidden md:py-24" dir="rtl">
+        <div className="relative px-4 mx-auto sm:px-6 lg:px-8 max-w-7xl">
+          <div className="max-w-3xl mx-auto mb-8 text-center md:mb-12">
+            <h2 className="text-3xl font-bold text-dark sm:text-4xl lg:text-5xl">
+              حلول هندسية <span className="text-gold">متكاملة</span>
+            </h2>
+            <p className="mt-4 text-lg text-dark/60">
+              نقدم مجموعة متكاملة من الخدمات الهندسية لتلبية احتياجات مشاريعكم
+            </p>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {services.map((service, i) => (
+              <div key={i} className="p-6 bg-white/70 backdrop-blur-sm border border-gold-light/20 rounded-2xl">
+                <div className="inline-flex p-3 mb-4 rounded-xl bg-gold/10 text-gold">
+                  <service.icon className="w-6 h-6" />
+                </div>
+                <h3 className="text-xl font-bold text-dark">{service.title}</h3>
+                <p className="mt-2 text-base leading-relaxed text-dark/60">{service.description}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+    );
+  }
 
   return (
     <section className="relative py-16 overflow-hidden md:py-24" dir="rtl">
@@ -166,7 +199,6 @@ export default function Services() {
             ))}
           </div>
 
-          {/* ===== سهم واحد لليسار مع نبض واضح ===== */}
           {isMobile && showLeftArrow && (
             <button
               onClick={() => {
